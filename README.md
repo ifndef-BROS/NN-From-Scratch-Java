@@ -38,25 +38,25 @@ You will see the output of the training process for each function and architectu
 
 ## Project Structure:
 The project follows a clean package-by-feature structure.
--./
--└── src/
--    └── ifndefbros/
--        └── neuralnetwork/
--            ├── Main.java               # Entry point, orchestrates the experiments.
--            ├── activation/             # (Strategy Pattern) Activation functions.
--            │   ├── ActivationFunction.java
--            │   ├── ReLU.java
--            │   └── Sigmoid.java
--            ├── factory/                # (Factory Pattern) Creates network layers.
--            │   └── LayerFactory.java
--            ├── network/                # Core components of the neural network.
--            │   ├── Layer.java
--            │   ├── Neuron.java
--            │   └── NeuralNetwork.java
--            └── training/               # Logic for training and monitoring.
--                ├── ConsoleLogger.java  # (Observer Pattern)
--                ├── Trainer.java        # The core training engine with multithreading.
--                └── TrainingObserver.java
+- ./
+- └── src/
+-     └── ifndefbros/
+-         └── neuralnetwork/
+-             ├── Main.java               # Entry point, orchestrates the experiments.
+-             ├── activation/             # (Strategy Pattern) Activation functions.
+-             │   ├── ActivationFunction.java
+-             │   ├── ReLU.java
+-             │   └── Sigmoid.java
+-             ├── factory/                # (Factory Pattern) Creates network layers.
+-             │   └── LayerFactory.java
+-             ├── network/                # Core components of the neural network.
+-             │   ├── Layer.java
+-             │   ├── Neuron.java
+-             │   └── NeuralNetwork.java
+-             └── training/               # Logic for training and monitoring.
+-                 ├── ConsoleLogger.java  # (Observer Pattern)
+-                 ├── Trainer.java        # The core training engine with multithreading.
+-                 └── TrainingObserver.java 
 
 ## Code Flow and How It Works:
   The execution flow is orchestrated by the Main.java file and follows these logical steps:
