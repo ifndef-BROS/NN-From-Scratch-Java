@@ -38,25 +38,25 @@ You will see the output of the training process for each function and architectu
 
 ## Project Structure:
 The project follows a clean package-by-feature structure.
-./
-└── src/
-    └── ifndefbros/
-        └── neuralnetwork/
-            ├── Main.java               # Entry point, orchestrates the experiments.
-            ├── activation/             # (Strategy Pattern) Activation functions.
-            │   ├── ActivationFunction.java
-            │   ├── ReLU.java
-            │   └── Sigmoid.java
-            ├── factory/                # (Factory Pattern) Creates network layers.
-            │   └── LayerFactory.java
-            ├── network/                # Core components of the neural network.
-            │   ├── Layer.java
-            │   ├── Neuron.java
-            │   └── NeuralNetwork.java
-            └── training/               # Logic for training and monitoring.
-                ├── ConsoleLogger.java  # (Observer Pattern)
-                ├── Trainer.java        # The core training engine with multithreading.
-                └── TrainingObserver.java
+-./
+-└── src/
+-    └── ifndefbros/
+-        └── neuralnetwork/
+-            ├── Main.java               # Entry point, orchestrates the experiments.
+-            ├── activation/             # (Strategy Pattern) Activation functions.
+-            │   ├── ActivationFunction.java
+-            │   ├── ReLU.java
+-            │   └── Sigmoid.java
+-            ├── factory/                # (Factory Pattern) Creates network layers.
+-            │   └── LayerFactory.java
+-            ├── network/                # Core components of the neural network.
+-            │   ├── Layer.java
+-            │   ├── Neuron.java
+-            │   └── NeuralNetwork.java
+-            └── training/               # Logic for training and monitoring.
+-                ├── ConsoleLogger.java  # (Observer Pattern)
+-                ├── Trainer.java        # The core training engine with multithreading.
+-                └── TrainingObserver.java
 
 ## Code Flow and How It Works:
   The execution flow is orchestrated by the Main.java file and follows these logical steps:
@@ -78,17 +78,17 @@ The project follows a clean package-by-feature structure.
     - This makes the neuron's activation logic completely swappable, demonstrating the Strategy Pattern.
   
   - ### Multithreaded Training (Trainer.java):
-  A Trainer object is created, which initializes a ThreadPool with a number of threads equal to the available CPU cores.
-  A ConsoleLogger (Observer) is registered with the Trainer (Subject) to receive progress updates.
-  The trainer.train() method begins the main training loop, which iterates through epochs.
-    - #### Inside each epoch:
+   - A Trainer object is created, which initializes a ThreadPool with a number of threads equal to the available CPU cores.
+   - A ConsoleLogger (Observer) is registered with the Trainer (Subject) to receive progress updates.
+   - The trainer.train() method begins the main training loop, which iterates through epochs.
+   - #### Inside each epoch:
       - The dataset is shuffled.
       - The data is divided into mini-batches (e.g., 32 samples per batch).
       - For each mini-batch, processBatch is called. This is the core of the parallel processing:
-      a. A Callable task is created for each sample in the batch. Each task is responsible for the feedforward, backpropagation, and gradient calculation for its one sample.
-      b. executor.invokeAll(tasks) submits all these tasks to the thread pool, and they are executed in parallel.
-      c. Once all threads complete, the main thread aggregates (sums up) the gradient results from all tasks.
-      d. Finally, updateWeightsAndBiases is called once to update the network's parameters using the averaged gradients from the entire batch.
+        - a. A Callable task is created for each sample in the batch. Each task is responsible for the feedforward, backpropagation, and gradient calculation for its one sample.
+        - b. executor.invokeAll(tasks) submits all these tasks to the thread pool, and they are executed in parallel.
+        - c. Once all threads complete, the main thread aggregates (sums up) the gradient results from all tasks.
+        - d. Finally, updateWeightsAndBiases is called once to update the network's parameters using the averaged gradients from the entire batch.
       
   - ### Testing and De-Normalization:
     - After training is complete, testAndReportAccuracy evaluates the network's performance.
