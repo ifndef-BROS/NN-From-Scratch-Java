@@ -1,5 +1,5 @@
 # Neural Network from Scratch in Java:
- - This project is a complete implementation of a feedforward neural network built from the ground up in pure Java. It is designed to demonstrate the principles of function approximation, a core capability of neural networks. The training process is accelerated using multithreading to leverage modern multi-core processors.
+ - This project is a complete implementation of a feedforward Neural Network built from the ground up in pure Java. It is designed to demonstrate the principles of function approximation, a core capability of neural networks. The training process is accelerated using multithreading to leverage modern multi-core processors.
 
 ## Project Goal:
 The primary goal is to showcase how a neural network can learn to approximate various mathematical functions. The project runs experiments on three types of functions:
