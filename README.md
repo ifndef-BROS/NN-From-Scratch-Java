@@ -71,7 +71,7 @@ src/
 
 | Function        | Architecture | Activation | Epochs        | Samples         | Batch Size    | Rationale / Why? |
 |-----------------|-------------|-----------|---------------|----------------|---------------|-----------------|
-| f(x) = 2x / 0.5x+3 | Standard    | ReLU      | 500 - 1,000   | 2,000 - 5,000  | 32 or 64     | Simple linear. Deep network overkill. ReLU trains fast and extrapolates well. |
+| f(x) = 2x or 0.5x+3 | Standard    | ReLU      | 500 - 1,000   | 2,000 - 5,000  | 32 or 64     | Simple linear. Deep network overkill. ReLU trains fast and extrapolates well. |
 | f(x) = x^2      | Standard    | ReLU      | 2,000 - 4,000 | ~10,000        | 64            | Simple non-linear. ReLU works for "U" shape. Standard network is enough. Will extrapolate. |
 | f(x) = log(x)   | Deep        | ReLU      | 3,000 - 5,000 | 20,000+        | 128           | Complex curve. Deep network required. Accurate inside [0.1, 10], fails outside. |
 | f(x) = sin(x)   | Deep        | Tanh      | 5,000 - 8,000 | 50,000 - 100,000 | 128 or 256  | Periodic function. Tanh builds waves, Deep network needed. ReLU fails. |
