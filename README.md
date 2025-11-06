@@ -1,103 +1,108 @@
-# Neural Network from Scratch in Java:
- - This project is a complete implementation of a feedforward neural network built from the ground up in pure Java. It is designed to demonstrate the principles of function approximation, a core capability of neural networks. The training process is accelerated using multithreading to leverage modern multi-core processors.
+# Neural Network Java Library
 
-## Project Goal:
-The primary goal is to showcase how a neural network can learn to approximate various mathematical functions. The project runs experiments on three types of functions:
-- Linear: y = 2x
-- Quadratic: y = x^2
-- Exponential: y = e^x
-For each function, it trains networks with different architectures (e.g., one hidden layer vs. two) to demonstrate how network size and complexity can affect learning accuracy and performance.
+This repository contains a custom Java neural network library, including activation functions, core neural network components, loss functions, training utilities, and helper tools. Designed for both simple and complex function approximation.
 
-## Key Features:
-- Built Purely in Java: No external machine learning libraries like TensorFlow or PyTorch. All components, including neurons, layers, and backpropagation, are implemented from scratch.
-- Multithreaded Training: Uses a ThreadPool and Java's ExecutorService to parallelize the gradient calculations for each mini-batch, significantly speeding up the training process.
-- Function Approximation: Successfully learns to approximate linear, quadratic, and exponential functions.
-- Clean Architecture with Design Patterns: Employs standard software design patterns for a flexible, maintainable, and understandable codebase:
-- Strategy Pattern: For interchangeable activation functions (ReLU, Sigmoid).
-- Factory Pattern: To encapsulate the logic of creating network layers.
-- Observer Pattern: To report training progress without coupling the Trainer to the ConsoleLogger.
-- Organized Package Structure: Code is logically separated into network, activation, factory, and training packages.
+---
+
+## File Structure
+
+src/
+└── ifndef/
+    └── nn/
+        ├── activation/
+        │   ├── ActivationFunction.java
+        │   ├── ReLU.java
+        │   ├── Sigmoid.java
+        │   └── Tanh.java
+        │
+        ├── core/
+        │   ├── DenseLayer.java
+        │   ├── GradientPackage.java
+        │   ├── Layer.java
+        │   └── NeuralNetwork.java
+        │
+        ├── loss/
+        │   ├── LossFunction.java
+        │   └── MeanSquaredError.java
+        │
+        ├── training/
+        │   ├── BatchTask.java
+        │   ├── BatchTaskResult.java
+        │   ├── DataPoint.java
+        │   ├── Dataset.java
+        │   └── Trainer.java
+        │
+        ├── util/
+        │   ├── DataNormalizer.java
+        │   ├── FunctionInfo.java
+        │   ├── GraphingUtil.java
+        │   ├── NetworkSerializer.java
+        │   └── TrainedModel.java
+        │
+        └── Main.java
 
 
-## How to Compile and Run:
+---
 
-  - ### Prerequisites:
--Java Development Kit (JDK) 17 or later.
+## Core Functionality Summary
 
-  - ### Steps:
+### Two-Track Training System 🐞
 
-    - #### Compile the Code:
-      - Open your terminal, navigate to the root directory of the project (the one containing the src folder), and run the following command. This will compile all .java files and place the .class files in a bin directory.
-      - javac -d bin src/ifndefbros/neuralnetwork/*.java src/ifndefbros/neuralnetwork/*/*.java
+- **Track 1: Raw Training (No Normalization)**  
+  - Use case: Simple functions like `2x`, `x^2`, `0.5x + 3`.  
+  - Advantage: Allows the network to extrapolate to large values (e.g., `f(50)` or `f(10000)`).
 
-    - #### Run the Main Application:
-      - Execute the compiled code using the following command. The -cp bin flag tells Java to look for the compiled classes in the bin directory.
-      - java -cp bin ifndefbros.neuralnetwork.Main
+- **Track 2: Normalized Training**  
+  - Use case: Complex functions like `log`, `sin`, `e^x`.  
+  - Advantage: Scales all data to [-1, 1] for accurate learning of complex shapes.  
+  - Limitation: Cannot extrapolate outside the training range.
 
-You will see the output of the training process for each function and architecture, followed by a summary of the network's predictive accuracy.
+---
 
-## Project Structure:
-The project follows a clean package-by-feature structure.
-```
-./
-└── src/
-    └── ifndefbros/
-        └── neuralnetwork/
-            ├── Main.java               # Entry point, orchestrates the experiments.
-            ├── activation/             # (Strategy Pattern) Activation functions.
-            │   ├── ActivationFunction.java
-            │   ├── ReLU.java
-            │   └── Sigmoid.java
-            ├── factory/                # (Factory Pattern) Creates network layers.
-            │   └── LayerFactory.java
-            ├── network/                # Core components of the neural network.
-            │   ├── Layer.java
-            │   ├── Neuron.java
-            │   └── NeuralNetwork.java
-            └── training/               # Logic for training and monitoring.
-                ├── ConsoleLogger.java  # (Observer Pattern)
-                ├── Trainer.java        # The core training engine with multithreading.
-                └── TrainingObserver.java 
-```
-## Code Flow and How It Works:
-  The execution flow is orchestrated by the Main.java file and follows these logical steps:
-  
-  - ### Experiment Setup (Main.java):
-    - The main method defines the experiments to be run for different mathematical functions and network architectures.
-    - For each experiment, runExperiment is called.
-  
-  - ### Data Generation & Normalization:
-     - generateData creates a dataset of (x, y) pairs from the given function.
-     - Crucially, it normalizes all input (x) and target (y) values to a [0, 1] range. Neural networks perform best with normalized data. It returns the normalization parameters (min/max values) for later use.
-  
-  - ### Network Creation (Factory Pattern):
-    - createNetwork is called with a specific architecture (e.g., [1, 16, 8, 1] for 1 input, 2 hidden layers, 1 output).
-    - It uses the LayerFactory to construct each Layer. The factory is responsible for creating Neuron objects with the correct number of input weights.
-  
-  - ### Activation Functions (Strategy Pattern):
-    - When LayerFactory creates neurons, it injects an ActivationFunction object (like ReLU or Sigmoid) into each one.
-    - This makes the neuron's activation logic completely swappable, demonstrating the Strategy Pattern.
-  
-  - ### Multithreaded Training (Trainer.java):
-   - A Trainer object is created, which initializes a ThreadPool with a number of threads equal to the available CPU cores.
-   - A ConsoleLogger (Observer) is registered with the Trainer (Subject) to receive progress updates.
-   - The trainer.train() method begins the main training loop, which iterates through epochs.
-   - #### Inside each epoch:
-      - The dataset is shuffled.
-      - The data is divided into mini-batches (e.g., 32 samples per batch).
-      - For each mini-batch, processBatch is called. This is the core of the parallel processing:
-        - a. A Callable task is created for each sample in the batch. Each task is responsible for the feedforward, backpropagation, and gradient calculation for its one sample.
-        - b. executor.invokeAll(tasks) submits all these tasks to the thread pool, and they are executed in parallel.
-        - c. Once all threads complete, the main thread aggregates (sums up) the gradient results from all tasks.
-        - d. Finally, updateWeightsAndBiases is called once to update the network's parameters using the averaged gradients from the entire batch.
-      
-  - ### Testing and De-Normalization:
-    - After training is complete, testAndReportAccuracy evaluates the network's performance.
-    - It takes a few sample normalized inputs (e.g., 0.0, 0.25, 0.5...).
-    - It feeds them to the trained network.predict() method.
-    - The network returns a normalized prediction (a value between 0 and 1).
-    - This prediction is then de-normalized back to the original scale of the function using the min/max values saved during data generation.
-    - The final de-normalized prediction is compared against the actual function's output to show the accuracy.
-  
-  - ### Shutdown:
-    - trainer.shutdown() is called to safely terminate the thread pool. This is a crucial step to ensure the application exits cleanly.
+### Multithreaded Trainer 🚀
+
+- Uses all CPU cores to process mini-batches in parallel.  
+- Faster than single-sample training, especially for deep networks and large batch sizes.  
+- If training feels slow, consider increasing batch size to reduce thread overhead.
+
+---
+
+## Recommended Settings by Function
+
+| Function        | Architecture | Activation | Epochs        | Samples         | Batch Size    | Rationale / Why? |
+|-----------------|-------------|-----------|---------------|----------------|---------------|-----------------|
+| f(x) = 2x / 0.5x+3 | Standard    | ReLU      | 500 - 1,000   | 2,000 - 5,000  | 32 or 64     | Simple linear. Deep network overkill. ReLU trains fast and extrapolates well. |
+| f(x) = x^2      | Standard    | ReLU      | 2,000 - 4,000 | ~10,000        | 64            | Simple non-linear. ReLU works for "U" shape. Standard network is enough. Will extrapolate. |
+| f(x) = log(x)   | Deep        | ReLU      | 3,000 - 5,000 | 20,000+        | 128           | Complex curve. Deep network required. Accurate inside [0.1, 10], fails outside. |
+| f(x) = sin(x)   | Deep        | Tanh      | 5,000 - 8,000 | 50,000 - 100,000 | 128 or 256  | Periodic function. Tanh builds waves, Deep network needed. ReLU fails. |
+| f(x) = e^x      | Deep        | ReLU      | 4,000 - 6,000 | 25,000+        | 128 or 256   | Explosive growth. Deep network needed. ReLU is unbounded, models rapid growth within normalized range. |
+
+---
+
+## Parameter Trade-offs Explained
+
+### Architecture (Standard vs Deep)
+- **Standard (2 layers, 16 neurons)**: Fast, simple, good for linear/non-linear functions.  
+- **Deep (4 layers, 32 neurons)**: Slower, powerful, needed for complex functions like `sin` or `log`.
+
+### Activation (ReLU vs Tanh)
+- **ReLU (max(0, x))**: Default choice, works for monotonically increasing functions (`x^2`, `log`, `e^x`, `2x`).  
+- **Tanh (-1 to 1)**: Use for `sin(x)`. Natural wave-shape, easy for network to combine into periodic patterns.
+
+### Epochs vs Samples
+- **Samples**: Quality of the dataset ("textbook").  
+- **Epochs**: Number of passes over the data ("reading the book").  
+- **Advice**: More samples are better than more epochs. If loss stagnates, increase samples first.
+
+### Batch Size (Speed/Accuracy Knob ⚙️)
+- **Small (32)**: Slower, more accurate ("noisy" updates help optimization).  
+- **Large (128, 256)**: Faster (benefits multithreading), slightly less accurate.  
+- **Recommendation**: Start with 128 or 256 for good speed and accuracy balance.
+
+---
+
+## Getting Started
+
+1. Clone the repository:
+2. In project folder, open terminal and run this command in order to compile : javac -d bin -sourcepath src src/ifndef/nn/Main.java
+3. java -cp bin ifndef.nn.Main write this afterwards in order to execute the code.
