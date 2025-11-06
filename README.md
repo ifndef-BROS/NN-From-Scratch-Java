@@ -8,6 +8,7 @@ With configurable architectures, selectable activation functions, and a complete
 
 ## File Structure
 
+```
 src/
 └── ifndef/
     └── nn/
@@ -42,7 +43,7 @@ src/
         │   └── TrainedModel.java
         │
         └── Main.java
-
+```
 
 ---
 
