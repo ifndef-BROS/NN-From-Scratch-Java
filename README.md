@@ -1,8 +1,10 @@
-# Neural Network Java Library
+## Introduction to Java Neural Network (From Scratch)
 
-This repository contains a custom Java neural network library, including activation functions, core neural network components, loss functions, training utilities, and helper tools. Designed for both simple and complex function approximation.
+This project presents a fully functional, feedforward neural network implemented entirely in Java, without reliance on external machine learning libraries. Designed with a focus on modularity and extensibility, it serves as a practical demonstration of core machine learning algorithms and advanced Object-Oriented Programming (OOP) principles.
 
----
+Key features include a **multithreaded trainer** that leverages parallel processing for high-performance mini-batch gradient descent, significantly reducing training time for complex models. Furthermore, a robust **two-track training system** automatically handles data normalization for complex non-linear functions (like `sin(x)` or `log(x)`) while preserving the ability to extrapolate on simpler linear functions.
+
+With configurable architectures, selectable activation functions, and a complete interactive console interface, this project offers a comprehensive platform for understanding and experimenting with the fundamentals of neural networks.
 
 ## File Structure
 
